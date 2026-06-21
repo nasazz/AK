@@ -1,0 +1,636 @@
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- FLOATING PARTICLES BACKGROUND                     -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+  <div *ngFor="let p of particles"
+    class="particle"
+    [style.left]="p.left"
+    [style.width]="p.size"
+    [style.height]="p.size"
+    [style.background]="p.color"
+    [style.animation-delay]="p.delay"
+    [style.animation-duration]="p.duration"
+    [style.bottom]="'-20px'">
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- NAVBAR                                             -->
+<!-- ═══════════════════════════════════════════════════ -->
+<nav class="sticky top-0 z-50 w-full backdrop-blur-2xl bg-white/60 dark:bg-[#020617]/60 border-b border-slate-200/50 dark:border-slate-800/50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16 items-center">
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 group-hover:scale-105 transition-all duration-300">
+          <span class="text-white font-bold text-sm">AK</span>
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">AK Solutions</span>
+          <span class="hidden sm:inline text-[10px] text-slate-400 dark:text-slate-500 ml-1.5 font-medium tracking-widest uppercase">Maroc</span>
+        </div>
+      </a>
+
+      <!-- Nav actions -->
+      <div class="flex items-center gap-2">
+        <!-- Theme toggle -->
+        <button (click)="toggleTheme()"
+          class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/50 hover:text-indigo-500 dark:hover:text-indigo-400 transition-all duration-300 hover:rotate-12">
+          <i [class]="'pi ' + (isDarkMode ? 'pi-sun' : 'pi-moon') + ' text-sm'"></i>
+        </button>
+        <!-- Contact -->
+        <a href="mailto:contact@aksolutions.ma"
+          class="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-300">
+          <i class="pi pi-envelope text-xs"></i> Nous contacter
+        </a>
+        <!-- Demo CTA -->
+        <a routerLink="/demo"
+          class="px-5 py-2 rounded-xl text-sm font-bold btn-gradient-indigo flex items-center gap-2">
+          <i class="pi pi-play text-xs"></i>
+          <span class="hidden sm:inline">Voir la démo</span>
+          <span class="sm:hidden">Démo</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- HERO SECTION                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="relative overflow-hidden min-h-[92vh] flex items-center bg-grid gradient-mesh noise-bg">
+  <!-- Animated gradient orbs -->
+  <div class="absolute top-[-200px] left-[-100px] w-[700px] h-[700px] bg-indigo-500/[0.07] dark:bg-indigo-500/[0.12] rounded-full blur-3xl animate-float pointer-events-none"></div>
+  <div class="absolute bottom-[-200px] right-[-100px] w-[600px] h-[600px] bg-emerald-400/[0.06] dark:bg-emerald-400/[0.10] rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
+  <div class="absolute top-[40%] left-[60%] w-[400px] h-[400px] bg-violet-500/[0.04] dark:bg-violet-500/[0.08] rounded-full blur-3xl animate-float-slow pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-20 lg:py-0">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20 items-center">
+
+      <!-- ── LEFT: Copy ──────────────────────── -->
+      <div>
+        <!-- Spacer -->
+        <div class="h-10"></div>
+
+        <!-- Pain-hook headline -->
+        <h1 class="animate-fade-in-up text-4xl md:text-5xl xl:text-[3.5rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08] mb-6" style="animation-delay: 0.2s">
+          Vos processus manuels<br/>
+          coûtent plus cher<br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-indigo-500 to-emerald-400 animate-gradient-x">
+            que vous ne le pensez.
+          </span>
+        </h1>
+
+        <!-- Sub-copy -->
+        <p class="animate-fade-in-up text-lg text-slate-500 dark:text-slate-400 leading-relaxed mb-6 max-w-lg" style="animation-delay: 0.35s">
+          Erreurs, délais, décisions à l'aveugle — chaque processus non digitalisé a un <span class="font-semibold text-slate-700 dark:text-slate-200">coût financier direct</span> sur votre rentabilité.
+        </p>
+
+        <!-- Brand tagline -->
+        <div class="animate-fade-in-up flex items-start gap-3 p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-500/[0.06] border border-indigo-100/80 dark:border-indigo-500/15 mb-8 max-w-lg backdrop-blur-sm" style="animation-delay: 0.45s">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500/20 to-violet-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i class="pi pi-sparkles text-indigo-500 dark:text-indigo-400 text-sm"></i>
+          </div>
+          <p class="text-sm text-indigo-700 dark:text-indigo-300/90 font-medium leading-relaxed">
+            Nous transformons les processus manuels des entreprises en <strong>systèmes numériques efficaces</strong> — de l'analyse à la production, clé en main.
+          </p>
+        </div>
+
+        <!-- CTAs -->
+        <div class="animate-fade-in-up flex flex-col sm:flex-row gap-3 mb-8" style="animation-delay: 0.55s">
+          <a routerLink="/demo"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm font-bold btn-gradient-indigo group">
+            <i class="pi pi-play text-xs"></i> Voir la plateforme en action
+            <i class="pi pi-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+          </a>
+          <a href="mailto:contact@aksolutions.ma"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-semibold btn-outline-interactive">
+            <i class="pi pi-comments text-xs"></i> Discuter de votre projet
+          </a>
+        </div>
+
+        <!-- Trust pills -->
+        <div class="animate-fade-in-up flex flex-wrap items-center gap-x-5 gap-y-2" style="animation-delay: 0.65s">
+          <div class="flex items-center gap-2 text-sm text-slate-400 dark:text-slate-500">
+            <i class="pi pi-check-circle text-emerald-500 text-xs"></i>
+            <span>Projets en production</span>
+          </div>
+          <div class="hidden sm:block w-px h-3.5 bg-slate-200 dark:bg-slate-800"></div>
+          <div class="flex items-center gap-2 text-sm text-slate-400 dark:text-slate-500">
+            <i class="pi pi-check-circle text-emerald-500 text-xs"></i>
+            <span>Multi-sectoriels</span>
+          </div>
+          <div class="hidden sm:block w-px h-3.5 bg-slate-200 dark:bg-slate-800"></div>
+          <div class="flex items-center gap-2 text-sm text-slate-400 dark:text-slate-500">
+            <i class="pi pi-check-circle text-emerald-500 text-xs"></i>
+            <span>100% sur-mesure</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RIGHT: Pain → Solution panel ───────────────── -->
+      <div class="hidden lg:flex flex-col gap-5 animate-fade-in-right" style="animation-delay: 0.3s">
+
+        <!-- Pain card -->
+        <div class="glass-card-dark p-7 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-48 h-48 bg-rose-500/10 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3 animate-glow-pulse"></div>
+
+          <div class="flex items-center gap-2.5 mb-6 relative z-10">
+            <div class="w-7 h-7 rounded-lg bg-rose-500/20 flex items-center justify-center">
+              <i class="pi pi-exclamation-triangle text-rose-400 text-xs"></i>
+            </div>
+            <span class="text-[11px] font-bold text-rose-400 uppercase tracking-[0.15em]">Le coût invisible des processus manuels</span>
+          </div>
+
+          <!-- 3 pain stats -->
+          <div class="grid grid-cols-3 gap-3 mb-6 relative z-10">
+            <div class="bg-slate-800/50 rounded-2xl p-3.5 text-center border border-rose-500/10 hover:border-rose-500/25 transition-colors duration-300">
+              <div class="text-2xl font-extrabold text-rose-400 mb-1">−35%</div>
+              <div class="text-[10px] text-slate-500 uppercase tracking-wider leading-tight">de rentabilité<br/>perdue</div>
+            </div>
+            <div class="bg-slate-800/50 rounded-2xl p-3.5 text-center border border-amber-500/10 hover:border-amber-500/25 transition-colors duration-300">
+              <div class="text-2xl font-extrabold text-amber-400 mb-1">3×</div>
+              <div class="text-[10px] text-slate-500 uppercase tracking-wider leading-tight">plus long<br/>pour décider</div>
+            </div>
+            <div class="bg-slate-800/50 rounded-2xl p-3.5 text-center border border-rose-500/10 hover:border-rose-500/25 transition-colors duration-300">
+              <div class="text-2xl font-extrabold text-rose-400 mb-1">−28%</div>
+              <div class="text-[10px] text-slate-500 uppercase tracking-wider leading-tight">de trésorerie<br/>impactée</div>
+            </div>
+          </div>
+
+          <!-- 3 causes -->
+          <div class="space-y-3 relative z-10">
+            <div class="flex items-center gap-3 text-[13px] text-slate-400">
+              <div class="w-5 h-5 rounded-full bg-rose-500/15 flex items-center justify-center flex-shrink-0">
+                <i class="pi pi-times text-rose-400 text-[9px]"></i>
+              </div>
+              Erreurs humaines répétitives sur données critiques
+            </div>
+            <div class="flex items-center gap-3 text-[13px] text-slate-400">
+              <div class="w-5 h-5 rounded-full bg-amber-500/15 flex items-center justify-center flex-shrink-0">
+                <i class="pi pi-clock text-amber-400 text-[9px]"></i>
+              </div>
+              Cycles de validation et facturation ralentis
+            </div>
+            <div class="flex items-center gap-3 text-[13px] text-slate-400">
+              <div class="w-5 h-5 rounded-full bg-rose-500/15 flex items-center justify-center flex-shrink-0">
+                <i class="pi pi-eye-slash text-rose-400 text-[9px]"></i>
+              </div>
+              Pilotage à l'aveugle, sans source de vérité unique
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrow transition -->
+        <div class="flex items-center justify-center py-1">
+          <div class="flex items-center gap-3">
+            <div class="h-px w-20 bg-gradient-to-r from-transparent via-emerald-500/40 to-emerald-500/50"></div>
+            <div class="w-9 h-9 rounded-full bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center animate-bounce-gentle">
+              <i class="pi pi-arrow-down text-emerald-400 text-xs"></i>
+            </div>
+            <div class="h-px w-20 bg-gradient-to-l from-transparent via-emerald-500/40 to-emerald-500/50"></div>
+          </div>
+        </div>
+
+        <!-- Solution card -->
+        <div class="glass-card dark:!bg-slate-900/60 p-7 !border-emerald-200/60 dark:!border-emerald-500/15 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-48 h-48 bg-emerald-500/[0.06] rounded-full blur-3xl translate-x-1/3 -translate-y-1/3 animate-glow-pulse" style="animation-delay: 1.5s"></div>
+
+          <div class="flex items-center gap-2.5 mb-6 relative z-10">
+            <div class="w-7 h-7 rounded-lg bg-emerald-500/15 flex items-center justify-center">
+              <i class="pi pi-check text-emerald-500 text-xs"></i>
+            </div>
+            <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-[0.15em]">Après digitalisation avec AK Solutions</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 relative z-10">
+            <div class="bg-emerald-50/80 dark:bg-emerald-500/[0.08] rounded-2xl p-3.5 text-center border border-emerald-100 dark:border-emerald-500/15 hover:border-emerald-300 dark:hover:border-emerald-500/30 transition-colors duration-300">
+              <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mb-1">0</div>
+              <div class="text-[10px] text-emerald-600/60 dark:text-emerald-500/80 uppercase tracking-wider leading-tight">saisies<br/>manuelles</div>
+            </div>
+            <div class="bg-indigo-50/80 dark:bg-indigo-500/[0.08] rounded-2xl p-3.5 text-center border border-indigo-100 dark:border-indigo-500/15 hover:border-indigo-300 dark:hover:border-indigo-500/30 transition-colors duration-300">
+              <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mb-1">Live</div>
+              <div class="text-[10px] text-indigo-600/60 dark:text-indigo-500/80 uppercase tracking-wider leading-tight">données &<br/>décisions</div>
+            </div>
+            <div class="bg-emerald-50/80 dark:bg-emerald-500/[0.08] rounded-2xl p-3.5 text-center border border-emerald-100 dark:border-emerald-500/15 hover:border-emerald-300 dark:hover:border-emerald-500/30 transition-colors duration-300">
+              <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mb-1">+ROI</div>
+              <div class="text-[10px] text-emerald-600/60 dark:text-emerald-500/80 uppercase tracking-wider leading-tight">mesurable<br/>& rapide</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end right col -->
+    </div>
+  </div>
+
+  <!-- Bottom wave transition -->
+  <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-slate-50 dark:from-[#020617] to-transparent pointer-events-none"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTEURS / TRUST BAR                               -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="py-10 bg-slate-50/80 dark:bg-[#020617] relative z-10 reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-600 mb-6">Secteurs accompagnés</p>
+    <div class="flex flex-wrap justify-center gap-2.5 md:gap-3 stagger-children">
+      <span class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/50 text-slate-600 dark:text-slate-400 text-sm font-medium shadow-sm backdrop-blur-sm hover:border-indigo-300 dark:hover:border-indigo-500/30 hover:-translate-y-0.5 transition-all duration-300 cursor-default">
+        <i class="pi pi-car text-indigo-400 text-xs"></i> Industrie automobile
+      </span>
+      <span class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/50 text-slate-600 dark:text-slate-400 text-sm font-medium shadow-sm backdrop-blur-sm hover:border-violet-300 dark:hover:border-violet-500/30 hover:-translate-y-0.5 transition-all duration-300 cursor-default">
+        <i class="pi pi-building text-violet-400 text-xs"></i> BTP & Immobilier
+      </span>
+      <span class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/50 text-slate-600 dark:text-slate-400 text-sm font-medium shadow-sm backdrop-blur-sm hover:border-emerald-300 dark:hover:border-emerald-500/30 hover:-translate-y-0.5 transition-all duration-300 cursor-default">
+        <i class="pi pi-file-edit text-emerald-400 text-xs"></i> Bureaux d'études
+      </span>
+      <span class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/50 text-slate-600 dark:text-slate-400 text-sm font-medium shadow-sm backdrop-blur-sm hover:border-amber-300 dark:hover:border-amber-500/30 hover:-translate-y-0.5 transition-all duration-300 cursor-default">
+        <i class="pi pi-shield text-amber-400 text-xs"></i> Sécurité & RH
+      </span>
+      <span class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/50 text-slate-600 dark:text-slate-400 text-sm font-medium shadow-sm backdrop-blur-sm hover:border-rose-300 dark:hover:border-rose-500/30 hover:-translate-y-0.5 transition-all duration-300 cursor-default">
+        <i class="pi pi-users text-rose-400 text-xs"></i> Services & Administration
+      </span>
+      <span class="flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50/80 dark:bg-indigo-500/[0.06] border border-indigo-200/60 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-sm font-semibold shadow-sm backdrop-blur-sm hover:scale-105 transition-all duration-300 cursor-pointer">
+        <i class="pi pi-plus text-xs"></i> Votre secteur
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- NOTRE PLATEFORME                                   -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="py-28 bg-slate-50/50 dark:bg-slate-950/50 relative z-10 overflow-hidden">
+  <!-- Subtle grid background -->
+  <div class="absolute inset-0 bg-grid opacity-60 pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <!-- Section header -->
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50/80 dark:bg-indigo-500/[0.08] text-indigo-600 dark:text-indigo-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-5 border border-indigo-100/60 dark:border-indigo-500/15">
+        <i class="pi pi-desktop text-[10px]"></i> Notre plateforme
+      </div>
+      <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">Des modules prêts à déployer.</h2>
+      <p class="text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">Chaque module remplace un processus manuel. Testez la démo interactive dès maintenant.</p>
+    </div>
+
+    <!-- Module cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 stagger-children">
+
+      <!-- Module 1: Demandes -->
+      <div class="glass-card p-6 hover-lift group relative overflow-hidden cursor-pointer" routerLink="/demo">
+        <div class="absolute -top-16 -right-16 w-32 h-32 bg-indigo-500/[0.06] dark:bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/[0.12] transition-all duration-500"></div>
+        <div class="relative z-10">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 dark:bg-indigo-500/15 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i class="pi pi-inbox text-indigo-500 dark:text-indigo-400 text-xl"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Gestion des Demandes</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Remplacez les e-mails et papiers par un circuit digital de création, suivi et validation.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[11px] px-2.5 py-0.5 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-full font-medium">Immobilier</span>
+            <span class="text-[11px] px-2.5 py-0.5 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-full font-medium">RH</span>
+            <span class="text-[11px] px-2.5 py-0.5 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-full font-medium">Maintenance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 2: Workflow -->
+      <div class="glass-card p-6 hover-lift group relative overflow-hidden cursor-pointer" routerLink="/demo">
+        <div class="absolute -top-16 -right-16 w-32 h-32 bg-violet-500/[0.06] dark:bg-violet-500/10 rounded-full blur-2xl group-hover:bg-violet-500/[0.12] transition-all duration-500"></div>
+        <div class="relative z-10">
+          <div class="w-12 h-12 rounded-2xl bg-violet-500/10 dark:bg-violet-500/15 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i class="pi pi-check-circle text-violet-500 dark:text-violet-400 text-xl"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Workflow d'Approbation</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Pipeline multi-niveaux avec kanban interactif. Avancez chaque demande en un clic.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[11px] px-2.5 py-0.5 bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 rounded-full font-medium">Création</span>
+            <span class="text-[11px] px-2.5 py-0.5 bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 rounded-full font-medium">Manager</span>
+            <span class="text-[11px] px-2.5 py-0.5 bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 rounded-full font-medium">Direction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 3: Dashboard -->
+      <div class="glass-card p-6 hover-lift group relative overflow-hidden cursor-pointer" routerLink="/demo">
+        <div class="absolute -top-16 -right-16 w-32 h-32 bg-emerald-500/[0.06] dark:bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/[0.12] transition-all duration-500"></div>
+        <div class="relative z-10">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/15 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i class="pi pi-chart-bar text-emerald-500 dark:text-emerald-400 text-xl"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Dashboard KPI</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Indicateurs animés, graphiques par secteur et fil d'activité en temps réel.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[11px] px-2.5 py-0.5 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full font-medium">Indicateurs</span>
+            <span class="text-[11px] px-2.5 py-0.5 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full font-medium">Graphiques</span>
+            <span class="text-[11px] px-2.5 py-0.5 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full font-medium">Activité</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 4: Documents -->
+      <div class="glass-card p-6 hover-lift group relative overflow-hidden cursor-pointer" routerLink="/demo">
+        <div class="absolute -top-16 -right-16 w-32 h-32 bg-amber-500/[0.06] dark:bg-amber-500/10 rounded-full blur-2xl group-hover:bg-amber-500/[0.12] transition-all duration-500"></div>
+        <div class="relative z-10">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/10 dark:bg-amber-500/15 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i class="pi pi-folder-open text-amber-500 dark:text-amber-400 text-xl"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-2">Gestion Documentaire</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Bibliothèque centralisée avec dépôt, recherche, et file de validation.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[11px] px-2.5 py-0.5 bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-full font-medium">Immobilier</span>
+            <span class="text-[11px] px-2.5 py-0.5 bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-full font-medium">Juridique</span>
+            <span class="text-[11px] px-2.5 py-0.5 bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-full font-medium">RH</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- EXPERIENCE & DELIVERED PROJECTS                    -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="py-28 bg-white dark:bg-[#020617] relative overflow-hidden">
+  <!-- Background -->
+  <div class="absolute inset-0 gradient-mesh pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    <!-- Section header -->
+    <div class="text-center mb-20 reveal">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50/80 dark:bg-emerald-500/[0.08] text-emerald-600 dark:text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-5 border border-emerald-100/60 dark:border-emerald-500/15">
+        <i class="pi pi-briefcase text-[10px]"></i> Projets livrés
+      </div>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-5">
+        Ce que nous avons<br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-indigo-500">déjà construit.</span>
+      </h2>
+      <p class="text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        De l'industrie automobile aux bureaux d'études, nous transformons les processus métiers en solutions digitales concrètes.
+      </p>
+    </div>
+
+    <!-- Projects grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- PROJECT 1: Automotive -->
+      <div class="reveal-left glass-card-dark group hover:border-indigo-500/30 hover:-translate-y-1 hover:shadow-indigo-500/5 hover:shadow-2xl cursor-default">
+        <div class="absolute top-0 right-0 w-56 h-56 bg-indigo-500/[0.06] rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 group-hover:bg-indigo-500/[0.12] transition-all duration-700"></div>
+        <div class="relative z-10 p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <i class="pi pi-car text-indigo-400 text-lg"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-[0.15em]">Industrie Automobile</span>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-[11px] text-slate-500">Déployé · En production</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center group-hover:bg-indigo-500/20 group-hover:rotate-45 transition-all duration-300">
+              <i class="pi pi-arrow-up-right text-slate-500 group-hover:text-indigo-400 text-xs"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 leading-snug">Automatisation du Stock Bloqué · Temps Réel</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">Un système RPA connecté à SAP collecte et centralise automatiquement les données de stock bloqué avec KPIs opérationnels et alertes push.</p>
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-indigo-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-indigo-400">0</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Saisies manuelles</div>
+            </div>
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-emerald-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-emerald-400">Live</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Data SAP</div>
+            </div>
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-amber-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-amber-400">RPA</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Intégration</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[11px] px-2.5 py-1 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-lg font-medium">RPA / Automatisation</span>
+            <span class="text-[11px] px-2.5 py-1 bg-slate-800/60 text-slate-400 border border-slate-700/30 rounded-lg font-medium">SAP Integration</span>
+            <span class="text-[11px] px-2.5 py-1 bg-slate-800/60 text-slate-400 border border-slate-700/30 rounded-lg font-medium">KPI Dashboard</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2: Bureau d'Étude -->
+      <div class="reveal-right glass-card-dark group hover:border-emerald-500/30 hover:-translate-y-1 hover:shadow-emerald-500/5 hover:shadow-2xl cursor-default">
+        <div class="absolute top-0 right-0 w-56 h-56 bg-emerald-500/[0.06] rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 group-hover:bg-emerald-500/[0.12] transition-all duration-700"></div>
+        <div class="relative z-10 p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <i class="pi pi-file-edit text-emerald-400 text-lg"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-[0.15em]">Bureau d'Étude</span>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-[11px] text-slate-500">Déployé · En production</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center group-hover:bg-emerald-500/20 group-hover:rotate-45 transition-all duration-300">
+              <i class="pi pi-arrow-up-right text-slate-500 group-hover:text-emerald-400 text-xs"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 leading-snug">Génération Automatique de Certificats · Excel → PDF</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">Ingestion d'Excel, parsing automatique et génération en masse de certificats prêts à imprimer. Des semaines deviennent des minutes.</p>
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-emerald-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-emerald-400">100s</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Certificats / batch</div>
+            </div>
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-amber-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-amber-400">−95%</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Temps de saisie</div>
+            </div>
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-indigo-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-indigo-400">0</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Erreurs humaines</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[11px] px-2.5 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-lg font-medium">Excel Parsing</span>
+            <span class="text-[11px] px-2.5 py-1 bg-slate-800/60 text-slate-400 border border-slate-700/30 rounded-lg font-medium">PDF Generation</span>
+            <span class="text-[11px] px-2.5 py-1 bg-slate-800/60 text-slate-400 border border-slate-700/30 rounded-lg font-medium">Batch Processing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3: Construction CRM -->
+      <div class="reveal-left glass-card-dark group hover:border-violet-500/30 hover:-translate-y-1 hover:shadow-violet-500/5 hover:shadow-2xl cursor-default" style="transition-delay: 100ms">
+        <div class="absolute top-0 right-0 w-56 h-56 bg-violet-500/[0.06] rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 group-hover:bg-violet-500/[0.12] transition-all duration-700"></div>
+        <div class="relative z-10 p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <i class="pi pi-building text-violet-400 text-lg"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-violet-400 uppercase tracking-[0.15em]">BTP & Construction</span>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-[11px] text-slate-500">Déployé · En production</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center group-hover:bg-violet-500/20 group-hover:rotate-45 transition-all duration-300">
+              <i class="pi pi-arrow-up-right text-slate-500 group-hover:text-violet-400 text-xs"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 leading-snug">CRM Opérationnel · Digitalisation des Processus Terrain</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">CRM centralisé pour les chantiers : suivi terrain, contacts clients, pipeline commercial et historique des interventions.</p>
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-violet-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-violet-400">100%</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Digital</div>
+            </div>
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-emerald-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-emerald-400">1 hub</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Centralisé</div>
+            </div>
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-amber-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-amber-400">360°</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Vue client</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[11px] px-2.5 py-1 bg-violet-500/10 text-violet-400 border border-violet-500/20 rounded-lg font-medium">CRM Métier</span>
+            <span class="text-[11px] px-2.5 py-1 bg-slate-800/60 text-slate-400 border border-slate-700/30 rounded-lg font-medium">Digitalisation</span>
+            <span class="text-[11px] px-2.5 py-1 bg-slate-800/60 text-slate-400 border border-slate-700/30 rounded-lg font-medium">Gestion chantiers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 4: Sécurité & RH -->
+      <div class="reveal-right glass-card-dark group hover:border-amber-500/30 hover:-translate-y-1 hover:shadow-amber-500/5 hover:shadow-2xl cursor-default" style="transition-delay: 100ms">
+        <div class="absolute top-0 right-0 w-56 h-56 bg-amber-500/[0.06] rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 group-hover:bg-amber-500/[0.12] transition-all duration-700"></div>
+        <div class="relative z-10 p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <i class="pi pi-shield text-amber-400 text-lg"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-amber-400 uppercase tracking-[0.15em]">Sécurité & RH</span>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-[11px] text-slate-500">Déployé · En production</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center group-hover:bg-amber-500/20 group-hover:rotate-45 transition-all duration-300">
+              <i class="pi pi-arrow-up-right text-slate-500 group-hover:text-amber-400 text-xs"></i>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 leading-snug">Système de Gestion des Agents · Planification & Suivi</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">Plateforme RH sur-mesure : planification des rondes, affectations par site, présences temps réel et génération automatique de paie.</p>
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-amber-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-amber-400">Real‑time</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Suivi agents</div>
+            </div>
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-emerald-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-emerald-400">Auto</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Feuilles de paie</div>
+            </div>
+            <div class="bg-slate-800/40 rounded-xl p-3 text-center border border-slate-700/30 hover:border-indigo-500/20 transition-colors">
+              <div class="text-xl font-extrabold text-indigo-400">Multi</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">Sites & rôles</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[11px] px-2.5 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-lg font-medium">Gestion RH</span>
+            <span class="text-[11px] px-2.5 py-1 bg-slate-800/60 text-slate-400 border border-slate-700/30 rounded-lg font-medium">Planification</span>
+            <span class="text-[11px] px-2.5 py-1 bg-slate-800/60 text-slate-400 border border-slate-700/30 rounded-lg font-medium">Paie automatisée</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom note -->
+    <div class="mt-16 text-center reveal">
+      <p class="text-slate-400 dark:text-slate-500 text-sm mb-1">
+        Chaque projet est livré clé en main — de la conception à la mise en production.
+      </p>
+      <p class="text-sm">
+        <span class="font-semibold text-slate-600 dark:text-slate-300">Votre secteur n'est pas listé ?</span>
+        <span class="text-slate-400 dark:text-slate-500"> Nous nous adaptons à chaque métier.</span>
+      </p>
+      <a href="mailto:contact@aksolutions.ma" class="mt-5 inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold btn-outline-interactive">
+        <i class="pi pi-comments text-sm"></i> Discuter de votre projet
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- CTA BANNER                                         -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="py-20 bg-slate-50 dark:bg-slate-950/80 relative z-10 overflow-hidden reveal-scale">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative rounded-[2rem] overflow-hidden animated-border">
+      <!-- Gradient bg -->
+      <div class="bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-700 p-12 md:p-20">
+        <!-- Decorative -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+          <div class="absolute w-[500px] h-[500px] rounded-full bg-white/10 blur-3xl -top-40 -left-40 animate-float"></div>
+          <div class="absolute w-[400px] h-[400px] rounded-full bg-emerald-400/20 blur-3xl -bottom-40 -right-40 animate-float-delayed"></div>
+        </div>
+        <!-- Content -->
+        <div class="relative z-10 text-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-white/80 text-xs font-bold uppercase tracking-[0.15em] mb-6 backdrop-blur-sm border border-white/10">
+            <i class="pi pi-play-circle text-xs"></i> Démo interactive
+          </div>
+          <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-5 tracking-tight leading-tight">
+            Prêt à voir la<br class="hidden sm:block"/>plateforme en action ?
+          </h2>
+          <p class="text-indigo-200/80 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+            Explorez la démo complète — workflows, KPIs et gestion documentaire. Aucune inscription requise.
+          </p>
+          <a routerLink="/demo"
+            class="inline-flex items-center gap-3 px-10 py-4 bg-white text-indigo-700 rounded-2xl font-bold text-base hover:bg-indigo-50 hover:-translate-y-1 transition-all duration-300 shadow-2xl shadow-black/20 group">
+            <i class="pi pi-play-circle text-lg"></i>
+            Accéder à la démo
+            <i class="pi pi-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- FOOTER                                             -->
+<!-- ═══════════════════════════════════════════════════ -->
+<footer class="py-12 border-t border-slate-200/50 dark:border-slate-800/50 bg-white dark:bg-[#020617] relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-indigo-600 flex items-center justify-center shadow-md">
+          <span class="text-white font-bold text-xs">AK</span>
+        </div>
+        <div>
+          <span class="font-bold text-slate-700 dark:text-white text-sm">AK Solutions</span>
+          <span class="text-slate-400 dark:text-slate-500 text-sm ml-1">· Maroc</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="mailto:contact@aksolutions.ma" class="text-sm text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+          <i class="pi pi-envelope text-xs mr-1.5"></i>Contact
+        </a>
+        <a routerLink="/demo" class="text-sm text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+          <i class="pi pi-play text-xs mr-1.5"></i>Démo
+        </a>
+      </div>
+      <p class="text-xs text-slate-400 dark:text-slate-600">&copy; 2026 AK Solutions · Tous droits réservés</p>
+    </div>
+  </div>
+</footer>

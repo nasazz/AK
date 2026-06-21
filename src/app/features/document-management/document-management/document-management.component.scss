@@ -1,0 +1,11 @@
+/* Hover feedback for document list table rows */
+::ng-deep tr:hover {
+  .pi-file-pdf, .pi-file-word {
+    transform: scale(1.15) translateY(-1px) !important;
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  }
+}
+
+.pi-file-pdf, .pi-file-word {
+  transition: transform 0.2s ease-in-out !important;
+}

@@ -1,0 +1,29 @@
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(139, 92, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+  }
+}
+
+.btn-pulse-glow:not(:disabled) {
+  animation: pulseGlow 2s infinite;
+}
+
+::ng-deep .custom-timeline {
+  .p-timeline-event-content {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-4px);
+      
+      .p-card, div {
+        @apply shadow-md border-slate-300 dark:border-slate-600;
+      }
+    }
+  }
+}

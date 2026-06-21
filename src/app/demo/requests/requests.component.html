@@ -1,0 +1,397 @@
+<div class="p-6 lg:p-8 animate-fade-in-up">
+
+  <!-- ── HEADER ─────────────────────────────── -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Gestion des Demandes</h1>
+      <p class="text-slate-500 dark:text-slate-400 mt-1">Créer, suivre et valider toutes vos demandes internes</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button *ngIf="currentView() !== 'list'" (click)="currentView.set('list'); activeStep.set(0)"
+        class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
+        <i class="pi pi-arrow-left text-xs"></i> Retour à la liste
+      </button>
+      <!-- Tab buttons -->
+      <div *ngIf="currentView() === 'list'" class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+        <button (click)="currentView.set('list')"
+          class="px-3 py-1.5 rounded-lg text-sm font-medium transition-all"
+          [class]="currentView() === 'list' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'">
+          <i class="pi pi-list mr-1.5 text-xs"></i>Liste
+        </button>
+        <button (click)="currentView.set('history')"
+          class="px-3 py-1.5 rounded-lg text-sm font-medium transition-all"
+          [class]="currentView() === 'history' ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'">
+          <i class="pi pi-history mr-1.5 text-xs"></i>Historique
+        </button>
+      </div>
+      <button *ngIf="currentView() === 'list'" (click)="currentView.set('create'); activeStep.set(0)"
+        class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold btn-gradient-indigo">
+        <i class="pi pi-plus text-xs"></i> Nouvelle demande
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- VIEW: LIST                            -->
+  <!-- ══════════════════════════════════════ -->
+  <div *ngIf="currentView() === 'list'" class="space-y-5">
+
+    <!-- Search + Filter bar -->
+    <div class="flex flex-col sm:flex-row gap-3">
+      <div class="relative flex-1">
+        <i class="pi pi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+          type="text" placeholder="Rechercher une demande..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all" />
+      </div>
+      <div class="flex gap-2">
+        <select [ngModel]="filterStatus()" (ngModelChange)="filterStatus.set($event)"
+          class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all appearance-none pr-8 cursor-pointer">
+          <option value="all">Tous les statuts</option>
+          <option value="pending">En attente</option>
+          <option value="in_review">En examen</option>
+          <option value="approved">Approuvés</option>
+          <option value="rejected">Rejetés</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Stats summary bar -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+        <div class="text-xl font-bold text-slate-900 dark:text-white">{{requests().length}}</div>
+        <div class="text-xs text-slate-500 mt-0.5">Total</div>
+      </div>
+      <div class="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 rounded-xl p-3 text-center">
+        <div class="text-xl font-bold text-amber-600 dark:text-amber-400">{{requests() | requestCountByStatus:'pending' }}</div>
+        <div class="text-xs text-amber-600/70 dark:text-amber-400/70 mt-0.5">En attente</div>
+      </div>
+      <div class="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded-xl p-3 text-center">
+        <div class="text-xl font-bold text-emerald-600 dark:text-emerald-400">{{requests() | requestCountByStatus:'approved' }}</div>
+        <div class="text-xs text-emerald-600/70 dark:text-emerald-400/70 mt-0.5">Approuvées</div>
+      </div>
+      <div class="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-xl p-3 text-center">
+        <div class="text-xl font-bold text-red-600 dark:text-red-400">{{requests() | requestCountByStatus:'rejected' }}</div>
+        <div class="text-xs text-red-600/70 dark:text-red-400/70 mt-0.5">Rejetées</div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+      <table class="w-full">
+        <thead>
+          <tr class="border-b border-slate-100 dark:border-slate-800">
+            <th class="text-left px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">ID</th>
+            <th class="text-left px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Demande</th>
+            <th class="text-left px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider hidden sm:table-cell">Type</th>
+            <th class="text-left px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider hidden md:table-cell">Demandeur</th>
+            <th class="text-left px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider hidden lg:table-cell">Date</th>
+            <th class="text-left px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Statut</th>
+            <th class="px-5 py-3.5"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let req of filteredRequests()"
+            (click)="selectRequest(req)"
+            class="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer group transition-all last:border-0">
+            <td class="px-5 py-4">
+              <span class="font-mono text-sm text-slate-500 dark:text-slate-400 group-hover:text-indigo-500 transition-colors">{{req.id}}</span>
+            </td>
+            <td class="px-5 py-4">
+              <div class="flex items-center gap-2">
+                <i [class]="'pi pi-circle-fill text-[8px] ' + getPriorityClass(req.priority)"></i>
+                <span class="font-medium text-slate-900 dark:text-white text-sm">{{req.title}}</span>
+              </div>
+            </td>
+            <td class="px-5 py-4 hidden sm:table-cell">
+              <span class="text-sm text-slate-600 dark:text-slate-300">{{req.type}}</span>
+            </td>
+            <td class="px-5 py-4 hidden md:table-cell">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 flex items-center justify-center text-white text-[10px] font-bold">
+                  {{req.requester[0]}}
+                </div>
+                <span class="text-sm text-slate-600 dark:text-slate-300">{{req.requester}}</span>
+              </div>
+            </td>
+            <td class="px-5 py-4 hidden lg:table-cell">
+              <span class="text-sm text-slate-500 dark:text-slate-400 font-mono">{{req.date}}</span>
+            </td>
+            <td class="px-5 py-4">
+              <span [class]="'px-2.5 py-1 text-xs font-semibold rounded-full border ' + getStatusClass(req.status)">
+                {{getStatusLabel(req.status)}}
+              </span>
+            </td>
+            <td class="px-5 py-4 text-right">
+              <i class="pi pi-arrow-right text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 transition-colors text-sm"></i>
+            </td>
+          </tr>
+          <tr *ngIf="filteredRequests().length === 0">
+            <td colspan="7" class="px-5 py-12 text-center text-slate-400 dark:text-slate-500">
+              <i class="pi pi-inbox text-3xl mb-2 block"></i>
+              Aucune demande trouvée
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- VIEW: CREATE (Stepper)               -->
+  <!-- ══════════════════════════════════════ -->
+  <div *ngIf="currentView() === 'create'" class="max-w-2xl mx-auto">
+
+    <!-- Stepper indicator -->
+    <div class="flex items-center mb-10">
+      <ng-container *ngFor="let step of steps; let i = index; let last = last">
+        <div class="flex items-center gap-2">
+          <div class="flex items-center justify-center w-8 h-8 rounded-full text-sm font-bold transition-all duration-300 border-2"
+            [class]="i < activeStep() ? 'bg-indigo-600 border-indigo-600 text-white' : i === activeStep() ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10' : 'border-slate-300 dark:border-slate-600 text-slate-400'">
+            <i *ngIf="i < activeStep()" class="pi pi-check text-xs"></i>
+            <span *ngIf="i >= activeStep()">{{i + 1}}</span>
+          </div>
+          <span class="text-sm font-medium hidden sm:block"
+            [class]="i === activeStep() ? 'text-slate-900 dark:text-white' : 'text-slate-400'">{{step}}</span>
+        </div>
+        <div *ngIf="!last" class="flex-1 h-px mx-3" [class]="i < activeStep() ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'"></div>
+      </ng-container>
+    </div>
+
+    <!-- Step 0: Informations -->
+    <div *ngIf="activeStep() === 0" class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white">Informations générales</h2>
+        <p class="text-sm text-slate-500 mt-1">Renseignez les informations de base de votre demande</p>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Titre de la demande <span class="text-red-500">*</span></label>
+          <input [(ngModel)]="newRequest.title" type="text" placeholder="Ex: Remplacement matériel Bureau 4"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Type <span class="text-red-500">*</span></label>
+            <select [(ngModel)]="newRequest.type"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all">
+              <option value="">Sélectionner...</option>
+              <option *ngFor="let t of requestTypes" [value]="t">{{t}}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Priorité</label>
+            <select [(ngModel)]="newRequest.priority"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all">
+              <option value="high">🔴 Haute</option>
+              <option value="medium">🟡 Moyenne</option>
+              <option value="low">🟢 Basse</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Département</label>
+          <select [(ngModel)]="newRequest.department"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all">
+            <option value="">Sélectionner...</option>
+            <option *ngFor="let d of departments" [value]="d">{{d}}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1: Détails -->
+    <div *ngIf="activeStep() === 1" class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white">Description détaillée</h2>
+        <p class="text-sm text-slate-500 mt-1">Décrivez précisément votre besoin pour faciliter le traitement</p>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Description <span class="text-red-500">*</span></label>
+          <textarea [(ngModel)]="newRequest.description" rows="5" placeholder="Décrivez votre demande en détail..."
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all resize-none"></textarea>
+        </div>
+        <!-- Attachment zone -->
+        <div class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-6 text-center hover:border-indigo-400 dark:hover:border-indigo-500 transition-all cursor-pointer group">
+          <i class="pi pi-cloud-upload text-2xl text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 transition-colors mb-2 block"></i>
+          <p class="text-sm text-slate-500">Glissez vos fichiers ici ou <span class="text-indigo-500 font-semibold">parcourir</span></p>
+          <p class="text-xs text-slate-400 mt-1">PDF, Word, Excel — Max. 10 Mo</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Confirmation -->
+    <div *ngIf="activeStep() === 2" class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white">Récapitulatif</h2>
+        <p class="text-sm text-slate-500 mt-1">Vérifiez les informations avant de soumettre</p>
+      </div>
+      <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-5 space-y-3">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Titre</p>
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">{{newRequest.title || '—'}}</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Type</p>
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">{{newRequest.type || '—'}}</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Département</p>
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">{{newRequest.department || '—'}}</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Priorité</p>
+            <p class="text-sm font-semibold" [class]="getPriorityClass(newRequest.priority)">{{newRequest.priority === 'high' ? 'Haute' : newRequest.priority === 'medium' ? 'Moyenne' : 'Basse'}}</p>
+          </div>
+          <div class="col-span-2">
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Description</p>
+            <p class="text-sm text-slate-700 dark:text-slate-300">{{newRequest.description || '—'}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 p-3 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl border border-indigo-100 dark:border-indigo-500/20">
+        <i class="pi pi-info-circle text-indigo-500 text-sm flex-shrink-0"></i>
+        <p class="text-xs text-indigo-700 dark:text-indigo-400">La demande sera transmise à votre manager pour validation. Vous serez notifié de chaque changement de statut.</p>
+      </div>
+    </div>
+
+    <!-- Step actions -->
+    <div class="flex justify-between mt-6">
+      <button *ngIf="activeStep() > 0" (click)="prevStep()"
+        class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
+        <i class="pi pi-arrow-left text-xs"></i> Précédent
+      </button>
+      <div class="ml-auto">
+        <button *ngIf="activeStep() < 2" (click)="nextStep()"
+          class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold btn-gradient-indigo">
+          Suivant <i class="pi pi-arrow-right text-xs"></i>
+        </button>
+        <button *ngIf="activeStep() === 2" (click)="submitRequest()"
+          class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold btn-gradient-emerald">
+          <i class="pi pi-send text-xs"></i> Soumettre la demande
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- VIEW: VALIDATION                      -->
+  <!-- ══════════════════════════════════════ -->
+  <div *ngIf="currentView() === 'validation' && selectedRequest()" class="max-w-3xl mx-auto space-y-6">
+
+    <!-- Request details card -->
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="font-mono text-sm text-slate-500 dark:text-slate-400">{{selectedRequest()!.id}}</span>
+            <span [class]="'px-2.5 py-0.5 text-xs font-semibold rounded-full border ' + getStatusClass(selectedRequest()!.status)">
+              {{getStatusLabel(selectedRequest()!.status)}}
+            </span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">{{selectedRequest()!.title}}</h2>
+        </div>
+        <span [class]="'text-xs font-bold px-2.5 py-1 rounded-full border ' + (selectedRequest()!.priority === 'high' ? 'text-red-500 bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20' : 'text-amber-500 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/20')">
+          Priorité {{selectedRequest()!.priority === 'high' ? 'HAUTE' : 'MOYENNE'}}
+        </span>
+      </div>
+
+      <div class="p-6 grid grid-cols-2 sm:grid-cols-4 gap-5 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Type</p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white">{{selectedRequest()!.type}}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Demandeur</p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white">{{selectedRequest()!.requester}}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Département</p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white">{{selectedRequest()!.department}}</p>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Date soumission</p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white font-mono">{{selectedRequest()!.date}}</p>
+        </div>
+        <div class="col-span-2 sm:col-span-4">
+          <p class="text-xs text-slate-400 uppercase tracking-wider mb-1">Description</p>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{{selectedRequest()!.description}}</p>
+        </div>
+      </div>
+
+      <!-- Validation actions (only if pending) -->
+      <div *ngIf="selectedRequest()!.status === 'pending' || selectedRequest()!.status === 'in_review'" class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Commentaire de validation (optionnel)</label>
+          <textarea [ngModel]="validationComment()" (ngModelChange)="validationComment.set($event)"
+            rows="3" placeholder="Ajoutez un commentaire pour le demandeur..."
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all resize-none"></textarea>
+        </div>
+        <div class="flex gap-3 justify-end">
+          <button (click)="reject()"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-red-200 dark:border-red-500/30 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-all">
+            <i class="pi pi-times text-xs"></i> Rejeter
+          </button>
+          <button (click)="approve()"
+            class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold btn-gradient-emerald">
+            <i class="pi pi-check text-xs"></i> Approuver
+          </button>
+        </div>
+      </div>
+      <div *ngIf="selectedRequest()!.status === 'approved'" class="p-6">
+        <div class="flex items-center gap-3 p-4 bg-emerald-50 dark:bg-emerald-500/10 rounded-xl border border-emerald-200 dark:border-emerald-500/20">
+          <i class="pi pi-check-circle text-emerald-500 text-xl"></i>
+          <div>
+            <p class="font-semibold text-emerald-700 dark:text-emerald-400">Cette demande a été approuvée</p>
+            <p class="text-xs text-emerald-600/70 dark:text-emerald-400/70 mt-0.5">Aucune action requise de votre part</p>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="selectedRequest()!.status === 'rejected'" class="p-6">
+        <div class="flex items-center gap-3 p-4 bg-red-50 dark:bg-red-500/10 rounded-xl border border-red-200 dark:border-red-500/20">
+          <i class="pi pi-times-circle text-red-500 text-xl"></i>
+          <div>
+            <p class="font-semibold text-red-700 dark:text-red-400">Cette demande a été rejetée</p>
+            <p class="text-xs text-red-600/70 dark:text-red-400/70 mt-0.5">Corrigez les informations et soumettez une nouvelle demande si nécessaire</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- VIEW: HISTORY                         -->
+  <!-- ══════════════════════════════════════ -->
+  <div *ngIf="currentView() === 'history'" class="max-w-2xl mx-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="p-5 border-b border-slate-100 dark:border-slate-800">
+        <h2 class="font-bold text-slate-900 dark:text-white">Historique des actions</h2>
+        <p class="text-xs text-slate-500 mt-0.5">REQ-127 · Remplacement climatisation Bureau 3</p>
+      </div>
+      <div class="p-5">
+        <div class="relative">
+          <!-- vertical line -->
+          <div class="absolute left-4 top-4 bottom-4 w-px bg-slate-100 dark:bg-slate-800"></div>
+          <div class="space-y-0">
+            <div *ngFor="let entry of history; let last = last" class="relative flex gap-4 pb-6 last:pb-0">
+              <div [class]="'flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center z-10 ' + getHistoryStatusClass(entry.status)">
+                <i class="pi pi-check text-white text-xs"></i>
+              </div>
+              <div class="flex-1 pt-1 min-w-0">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mb-1">
+                  <p class="font-semibold text-slate-900 dark:text-white text-sm">{{entry.action}}</p>
+                  <span class="text-xs text-slate-400 font-mono">{{entry.date}}</span>
+                </div>
+                <p class="text-xs text-slate-500">{{entry.actor}} · <em>{{entry.role}}</em></p>
+                <p *ngIf="entry.comment" class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 rounded-lg px-3 py-2 italic">"{{entry.comment}}"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

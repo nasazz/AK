@@ -1,0 +1,11 @@
+::ng-deep .btn-retour-sliding {
+  .p-button-icon-left {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  &:hover {
+    .p-button-icon-left {
+      transform: translateX(-4px) !important;
+    }
+  }
+}
